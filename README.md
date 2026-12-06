@@ -46,12 +46,8 @@ To reset the data: `php artisan migrate:fresh --seed`
 
 ## The Laravel request lifecycle
 
-<!-- WRITE THIS PARAGRAPH YOURSELF, in your own words. The brief requires it. -->
+When a user opens a page like `/courses/3`, the browser sends an HTTP request that always enters the app through `public/index.php`. This file loads Composer's autoloader and boots the Laravel application, which reads the configuration and registers the service providers. The request is then passed through the middleware, which handles things like sessions, cookies and CSRF protection. Next, the router looks in `routes/web.php` for a route that matches the URL and sends the request to `CourseController@show`, passing `3` as the `{id}` parameter. The controller uses the Eloquent `Course` model to fetch the course and its instructor from the database, then returns the `courses.show` Blade view with that data. Blade turns the view into HTML, Laravel wraps it in a response, the response goes back out through the middleware, and the browser displays the page.
 
 ## AI use statement
 
-<!-- Fill this in honestly. Example structure:
-I used <tool name> to <what you used it for: e.g. generate a first draft of the
-models, migrations, seeder and Blade views>. I then <what you did yourself:
-e.g. ran and tested every route, changed X, wrote the lifecycle paragraph>.
--->
+I used Claude (Anthropic) for this assignment. Claude wrote the code for the models, migrations, seeders, controller, routes and Blade views, wrote this README including the request lifecycle paragraph above, and guided me step by step through installing Laravel Herd, using Git and pushing to GitHub. I ran the Artisan commands (`make:controller`, `make:model`, `migrate --seed`) and the Git commands myself, and tested both routes in the browser.
